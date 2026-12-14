@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: exercise-rest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: exercise-rest/package-lock.json
+      - run: npm ci
+      - name: Check for known vulnerabilities
+        run: npm audit --audit-level=moderate
+      - name: Check the code parses
+        run: node --check exercises_controller.mjs && node --check exercises_model.mjs
+
+  ui:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: exercise-ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: exercise-ui/package-lock.json
+      - run: npm ci
+      - name: Check for known vulnerabilities
+        run: npm audit --audit-level=moderate
+      - run: npm test
+      - run: npm run build

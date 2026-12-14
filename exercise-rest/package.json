@@ -1,19 +1,24 @@
 {
   "name": "exercises_rest",
   "version": "1.0.0",
-  "description": "",
+  "description": "REST API for the exercise tracker",
   "main": "exercises_controller.mjs",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon exercises_controller.mjs"
+    "start": "node --env-file-if-exists=.env exercises_controller.mjs",
+    "dev": "node --env-file-if-exists=.env --watch exercises_controller.mjs",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "dotenv": "^16.0.3",
-    "express": "^4.18.2",
-    "express-validator": "^7.0.1",
-    "mongoose": "^7.1.0",
-    "nodemon": "^2.0.22"
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-validator": "^7.3.2",
+    "helmet": "^9.0.0",
+    "mongoose": "^9.13.4"
   }
 }

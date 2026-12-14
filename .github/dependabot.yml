@@ -1,0 +1,22 @@
+# Opens pull requests for dependency updates each week, so security fixes
+# arrive as ready-to-merge PRs instead of just alerts.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /exercise-rest
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /exercise-ui
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
